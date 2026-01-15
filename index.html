@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Chronoverse</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/x19Gyrfj/c-15-01-2026.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-blue: #0074bd;
+            --header-hover: rgba(255,255,255,0.15);
+            --main-bg: #e3e3e3;
+            --primary-btn: #2ecc71;
+            --radius-ui: 2px;
+            --box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--main-bg);
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            width: 100%;
+            height: 40px;
+            background-color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            position: fixed;
+            top: 0;
+            z-index: 2000;
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-icon { height: 28px; cursor: pointer; }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links span {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: var(--radius-ui);
+        }
+        .nav-links span:hover { background: var(--header-hover); }
+
+        .search-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 5px;
+        }
+        .nav-search {
+            height: 22px;
+            width: 250px;
+            border: none;
+            border-radius: var(--radius-ui);
+            padding: 0 30px 0 8px;
+            font-size: 13px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .search-icon-img {
+            position: absolute;
+            right: 8px;
+            height: 14px;
+            opacity: 0.8;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .login-btn {
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 12px;
+            font-size: 16px;
+        }
+
+        .signup-btn {
+            background: var(--primary-btn);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* ---------- LOGIN DROPDOWN ---------- */
+        .login-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 15px;
+            display: none;
+            z-index: 3000;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+            width: 300px;
+            padding: 20px;
+            border-radius: 0 0 var(--radius-ui) var(--radius-ui);
+        }
+        .login-input {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .login-row { display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 10px; cursor: pointer; border: none; border-radius: 4px; font-weight: 600; font-family: inherit; }
+        .btn-log { background: #8A5149; color: white; }
+        .btn-sub { background: white; border: 1px solid #777; }
+
+        /* ---------- MAIN CONTENT ---------- */
+        .main-layout {
+            max-width: 1150px;
+            margin: 65px auto 25px auto;
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .content-area { min-height: 400px; }
+
+        .skyscraper-ad { 
+            width: 160px; 
+            height: 600px; 
+            background-color: #ccc; 
+            position: sticky; 
+            top: 65px; 
+            box-shadow: var(--box-shadow); 
+        }
+
+        /* ---------- CHAT BAR ---------- */
+        .chat-bar {
+            position: fixed;
+            bottom: 0;
+            right: 120px;
+            width: 220px;
+            height: 36px;
+            background-color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            cursor: pointer;
+            z-index: 2001;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .chat-popup {
+            position: fixed;
+            bottom: 36px;
+            right: 120px;
+            width: 220px;
+            height: 220px;
+            background: #f2f2f2;
+            border: 1px solid #cfcfcf;
+            display: none;
+            z-index: 2000;
+            padding: 10px;
+            color: #888;
+            text-align: center;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <img src="https://i.postimg.cc/0NyX0Nsy/c-12-01-2026.png" alt="Logo" class="header-icon">
+        <div class="nav-links">
+            <span>Games</span>
+            <span>Catalog</span>
+            <span>Create</span>
+            <span>Download</span>
+        </div>
+        <div class="search-wrap">
+            <input type="text" class="nav-search" placeholder="Search">
+            <img src="https://i.postimg.cc/nMbyhfgW/Screenshot-2026-01-12-205304-removebg-preview.png" class="search-icon-img">
+        </div>
+    </div>
+    
+    <div class="header-right">
+        <span class="login-btn" id="loginToggle">Login</span>
+        <span class="signup-btn">Sign Up</span>
+    </div>
+
+    <div class="login-dropdown" id="loginDropdown">
+        <input class="login-input" type="text" placeholder="Username">
+        <input class="login-input" type="password" placeholder="Password">
+        <div class="login-row">
+            <button class="btn btn-log">Log In</button>
+            <button class="btn btn-sub">Sign Up</button>
+        </div>
+        <div style="margin-top:10px; font-size:12px;">
+            <a href="#" style="color:#0074bd; text-decoration:none;">Forgot Password?</a>
+        </div>
+    </div>
+</header>
+
+<div class="main-layout">
+    <div class="content-area">
+        </div>
+    
+    <aside class="skyscraper-ad">
+        <img src="https://ecsr.io/images/thumbnails/009a47e2e13074f03e78c11e0aab37d16e9797c46097b6e766afa3831bcf1c0d.png" style="width:100%; height:100%; object-fit:cover;">
+    </aside>
+</div>
+
+<div class="chat-bar" id="chatBar">
+    <span>Chat</span>
+</div>
+<div class="chat-popup" id="chatPopup">
+    <div style="margin-top: 80px;">No active chats.</div>
+</div>
+
+<script>
+    const loginToggle = document.getElementById('loginToggle');
+    const loginDropdown = document.getElementById('loginDropdown');
+
+    loginToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        loginDropdown.style.display = loginDropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    const chatBar = document.getElementById('chatBar');
+    const chatPopup = document.getElementById('chatPopup');
+
+    chatBar.addEventListener('click', () => {
+        chatPopup.style.display = chatPopup.style.display === 'block' ? 'none' : 'block';
+    });
+
+    window.addEventListener('click', () => {
+        loginDropdown.style.display = 'none';
+    });
+
+    loginDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+</script>
+
+</body>
+</html>
